@@ -1,0 +1,32 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.header {
+    height: 50px;
+    width: 100%;
+    background-color: wheat;
+}
+
+.header__navigation {
+    width: 90%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.header__button {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid grey;
+}
+
+.dark-theme {
+    background-color: gray;
+
+}
