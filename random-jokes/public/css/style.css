@@ -7,3 +7,12 @@
 body {
     background-color: #F3F6F4;
 }
+
+h1 {
+    padding: 10px;
+    text-align: center;
+    box-shadow: 2px 2px 5px orange;
+    font-size: 4rem;
+    font-family: cursive;
+}
+

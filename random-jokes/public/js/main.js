@@ -4,17 +4,18 @@ const keyboardLetters = [
     "z", "x", "c", "v", "b", "n", "m"
 ];
 
+let preLoadJokes = [];
+
 async function getRandomJokes() {
   try {
-    const response = await fetch("https://v2.jokeapi.dev/joke/Any?type=twopart");
+    const response = await fetch("https://v2.jokeapi.dev/joke/Programming?type=single&amount=10");
 
     if(!response.ok) {
       throw new Error("Could not fetch joke");
     }
 
     const data = await response.json();
-    console.log(data.setup)
-    console.log(data.delivery);
+    preLoadJokes.push(...data.jokes);
     
   }
   catch(error) {
@@ -22,17 +23,24 @@ async function getRandomJokes() {
   }
 
 }
+getRandomJokes();
 
 $(document).on("keydown", (event) => {
-
-  const pressedKey = event.key;
+  if (event.repeat) return;
+  
+  const pressedKey = event.key.toLowerCase();
   if (keyboardLetters.includes(pressedKey)) {
-    const jokeText = getRandomJokes();
-    
-    if(jokeText) {
-      alert(jokeText)
+    const nextJoke = preLoadJokes.shift();
+    if (nextJoke) {
+      alert(nextJoke.joke)
     }
-    
+
+    if(preLoadJokes.length <= 3) {
+      getRandomJokes();
+    }
   }
     
 })
+
+
+
